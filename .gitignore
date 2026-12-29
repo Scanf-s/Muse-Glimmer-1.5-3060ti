@@ -2,6 +2,7 @@
 /runtime/
 /downloads/
 /experiments/
+/.archify/
 __pycache__/
 *.py[cod]
 *.gguf

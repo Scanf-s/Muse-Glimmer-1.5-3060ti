@@ -56,6 +56,8 @@ On `q4-k-m`, switching from `mmap` and 256/128 batching to `--load-mode none` an
 
 ### 2. Layer-by-layer offload cliff, loading mode, repacking, and thread count
 
+![Effect of GPU layer offload on gsq-rco-7950m and DFlash-2 draft limit on q4-k-m.](assets/tuning-impact.svg)
+
 A controlled sweep on `gsq-rco-7950m` (16K context) isolated how steeply decode speed drops when even two layers remain on the CPU, and compared `--load-mode none`, `mmap`, and `--no-repack` at a fixed layer count (49/53).
 
 | Configuration | GPU layers | TTFT (s) | Prefill (tok/s) | Decode (tok/s) | Total (s) | Free VRAM (MiB) | Peak RSS (GiB) |

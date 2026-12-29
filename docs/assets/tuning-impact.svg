@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 404" width="920" height="404" role="img" aria-labelledby="t d">
+<title id="t">Effect of full GPU offload on gsq-rco-7950m and DFlash-2 draft limit on q4-k-m</title>
+<desc id="d">Left panel shows gsq-rco-7950m 16K decode speed rising from 13.2 tokens per second under default auto-fit to 17.4 at 48 layers, 19.0 at 49, 20.9 at 50, 23.2 at 51, and 31.0 tokens per second with all 53 layers on GPU (--fit off). Right panel shows q4-k-m 16K decode speed at 3.79 baseline mmap, 4.05 tuned without DFlash-2, dropping to 2.19 at DFlash n=15 (11% accept), and rising to 4.82 at n=4, 5.85 at GPU n=3, 5.41 at CPU n=3 (-ngl 19), and 6.05 tokens per second at CPU n=3 (--fit-target 200).</desc>
+<style>
+text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #191919; font-size: 13px; }
+.bg { fill: #ffffff; }
+.bar { fill: #257de0; }
+.bar-best { fill: #0d9488; }
+.bar-muted { fill: #64748b; }
+.bar-warn { fill: #dc2626; }
+.axis { stroke: #c2c2c2; }
+.divider { stroke: #e2e8f0; }
+.h { font-size: 14.5px; font-weight: 600; }
+.lbl { font-size: 13px; font-weight: 500; }
+.s { fill: #666666; font-size: 12px; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #efefef; }
+  .bg { fill: #191919; }
+  .bar { fill: #338ced; }
+  .bar-best { fill: #2dd4bf; }
+  .bar-muted { fill: #94a3b8; }
+  .bar-warn { fill: #f87171; }
+  .axis { stroke: #474747; }
+  .divider { stroke: #333333; }
+  .s { fill: #9c9c9c; }
+}
+</style>
+<rect class="bg" width="920" height="404" rx="8"/>
+
+<text class="h" x="24" y="30">GPU offload cliff: gsq-rco-7950m (16K)</text>
+<text class="s" x="24" y="48">decode tok/s (607 in, 128 out, q8_0 KV)</text>
+
+<text class="lbl" x="24" y="88">53/53 (--fit off)</text>
+<path class="bar-best" d="M168 73h182.0a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-182.0z"/>
+<text x="362" y="88">31.0 (2.36x)</text>
+
+<text class="lbl" x="24" y="130">51/53 (-ngl 51)</text>
+<path class="bar" d="M168 115h135.2a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-135.2z"/>
+<text x="315" y="130">23.2</text>
+
+<text class="lbl" x="24" y="172">50/53 (-ngl 50)</text>
+<path class="bar" d="M168 157h121.4a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-121.4z"/>
+<text x="301" y="172">20.9</text>
+
+<text class="lbl" x="24" y="214">49/53 (-ngl 49)</text>
+<path class="bar" d="M168 199h110.0a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-110.0z"/>
+<text x="290" y="214">19.0</text>
+
+<text class="lbl" x="24" y="256">48/53 (-ngl 48)</text>
+<path class="bar" d="M168 241h100.4a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-100.4z"/>
+<text x="280" y="256">17.4</text>
+
+<text class="lbl" x="24" y="298">auto (--fit 1024)</text>
+<path class="bar-warn" d="M168 283h75.2a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-75.2z"/>
+<text x="255" y="298">13.2 (default)</text>
+
+<path class="axis" d="M167.5 64V314"/>
+<path class="divider" d="M460.5 22V354"/>
+
+<text class="h" x="484" y="30">DFlash-2 draft limit: q4-k-m (16K)</text>
+<text class="s" x="484" y="48">decode tok/s and acceptance rate (607 in, 128 out)</text>
+
+<text class="lbl" x="484" y="88">CPU n=3 (fit 200)</text>
+<path class="bar-best" d="M626 73h177.5a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-177.5z"/>
+<text x="815" y="88">6.05 (51%)</text>
+
+<text class="lbl" x="484" y="128">GPU n=3 (fit 300)</text>
+<path class="bar" d="M626 113h171.5a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-171.5z"/>
+<text x="809" y="128">5.85 (47%)</text>
+
+<text class="lbl" x="484" y="168">CPU n=3 (-ngl 19)</text>
+<path class="bar-best" d="M626 153h158.3a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-158.3z"/>
+<text x="796" y="168">5.41 (44%)</text>
+
+<text class="lbl" x="484" y="208">GPU n=4 (fit 300)</text>
+<path class="bar" d="M626 193h140.6a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-140.6z"/>
+<text x="778" y="208">4.82 (34%)</text>
+
+<text class="lbl" x="484" y="248">No DFlash (tuned)</text>
+<path class="bar-muted" d="M626 233h117.5a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-117.5z"/>
+<text x="755" y="248">4.05</text>
+
+<text class="lbl" x="484" y="288">Baseline (mmap)</text>
+<path class="bar-muted" d="M626 273h109.7a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-109.7z"/>
+<text x="747" y="288">3.79</text>
+
+<text class="lbl" x="484" y="328">GPU n=15 (default)</text>
+<path class="bar-warn" d="M626 313h61.7a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-61.7z"/>
+<text x="699" y="328">2.19 (11%)</text>
+
+<path class="axis" d="M625.5 64V344"/>
+
+<text class="s" x="24" y="374">Left: offloading the last two layers to GPU raises decode by 34%. Right: CPU n=3 (-ngl 19) keeps 298 MiB VRAM free while fit 200 leaves 36 MiB.</text>
+<text class="s" x="24" y="391">Measured with uncached input (median of 3 runs) on RTX 3060 Ti 8 GiB, Ryzen 5 5600X, and llama.cpp b13793.</text>
+</svg>

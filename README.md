@@ -8,11 +8,17 @@ Muse Glimmer 1.5 30B is a 28B dense model with 52 transformer blocks and 2 key-v
 Because it is dense rather than a sparse Mixture-of-Experts model, keeping layers on the GPU matters far more than on `Qwen4-35B-A3B`.
 All pinned main GGUF files include AtomicChat's baked rank-1 refusal-direction edit at strength 1.1, so do not attach the standalone LoRA adapter.
 
+![Memory placement of Muse Glimmer 1.5 30B on an RTX 3060 Ti (8 GiB VRAM), showing the all-GPU --fit off path, the default 1,024 MiB fit guard, and hybrid CPU offload with CPU DFlash-2.](docs/assets/memory-layout.svg)
+
+Sub-8 GB RCO quants fit all 53 layers inside 8 GiB VRAM when `--fit off` is set, while larger quants or default `--fit` spill dense layers to host RAM.
+
 ## Which profile fits your task?
 
 The context window must hold both the prompt and the reply.
 Time to first token (TTFT) includes reading the input (prefill), and generation speed measures how quickly the answer follows (decode).
 Every profile below uses `low` reasoning effort because the Muse chat template does not provide a reasoning-off mode.
+
+![First-token wait and generation speed across the six tested profiles on an RTX 3060 Ti. The table below has the exact values.](docs/assets/profile-comparison.svg)
 
 | Profile | Quant | Input tokens | First token | Generation speed | Min free VRAM |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -28,6 +34,10 @@ On the short 607-token prompt, `rco-7460m` with `f16` KV cache reached 32.79 tok
 If you want slightly more VRAM headroom on `gsq-rco-7950m` at 16K, switching KV cache from `q8_0` to `q4_0` frees 74 MiB more VRAM (282 MiB free) at 30.35 to 30.75 tok/s decode.
 
 **Turn off automatic fitting (`--fit off`) for full GPU offload.** By default, `llama-server` reserves 1,024 MiB of free VRAM (`--fit-target 1024`) and pushes several layers to system RAM, which cut `gsq-rco-7950m` decode speed from 31.00 tok/s down to 13.15 tok/s.
+
+![Effect of full GPU offload on gsq-rco-7950m (13.2 to 31.0 tok/s) and DFlash-2 draft limit on q4-k-m (2.19 at n=15 up to 6.05 tok/s at CPU n=3).](docs/assets/tuning-impact.svg)
+
+Offloading the final two layers of `gsq-rco-7950m` lifted decode by 34%, and lowering DFlash-2 from `n=15` to `n=3` on CPU turned a slowdown into a 34% to 49% speedup on `q4-k-m`.
 
 **Keep shared instructions first for repeated requests.** In a 4,174-token prefix-caching test on `gsq-rco-7950m`, reusing 4,156 cached tokens cut median TTFT by 95%, from 5.424 s to 0.273 s. Putting a changing request ID at the start of the system prompt prevented cache reuse.
 

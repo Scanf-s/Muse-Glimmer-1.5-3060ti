@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 398" width="860" height="398" role="img" aria-labelledby="t d">
+<title id="t">First-token wait and generation speed across the six tested profiles</title>
+<desc id="d">16K balanced all-GPU (gsq-rco-7950m, 607 tokens in): 0.95 s first token, 31.0 tokens per second. 32K all-GPU (gsq-rco-7950m, 30,935 tokens in): 41.1 s, 25.1 tokens per second. 64K all-GPU (rco-7460m, 63,473 tokens in): 90.0 s, 22.1 tokens per second. 128K all-GPU (rco-7460m, 125,931 tokens in): 203.2 s, 17.5 tokens per second. 16K hybrid (rco-10650m, 607 tokens in): 2.0 s, 6.9 tokens per second. 16K near-BF16 hybrid with CPU DFlash-2 (q4-k-m, 607 tokens in): 2.4 s, 5.4 tokens per second.</desc>
+<style>
+text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #191919; font-size: 13.5px; }
+.bg { fill: #ffffff; }
+.bar { fill: #257de0; }
+.bar-alt { fill: #64748b; }
+.axis { stroke: #c2c2c2; }
+.h { font-size: 14.5px; font-weight: 600; }
+.s { fill: #666666; font-size: 12px; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #efefef; }
+  .bg { fill: #191919; }
+  .bar { fill: #338ced; }
+  .bar-alt { fill: #94a3b8; }
+  .axis { stroke: #474747; }
+  .s { fill: #9c9c9c; }
+}
+</style>
+<rect class="bg" width="860" height="398" rx="8"/>
+<text class="h" x="242" y="30">Wait for the first token (TTFT)</text>
+<text class="s" x="242" y="48">seconds, shorter is better</text>
+<text class="h" x="562" y="30">Generation speed (decode)</text>
+<text class="s" x="562" y="48">tokens per second, longer is better</text>
+
+<text class="h" x="24" y="80">16K balanced all-GPU</text>
+<text class="s" x="24" y="97">gsq-rco-7950m, 607 in</text>
+<path class="bar" d="M242 73h2.0a1.0 1.0 0 0 1 1.0 1.0v18.0a1.0 1.0 0 0 1 -1.0 1.0h-2.0z"/>
+<text x="253" y="88">0.95 s</text>
+<path class="bar" d="M562 73h206.8a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-206.8z"/>
+<text x="781" y="88">31.0</text>
+
+<text class="h" x="24" y="128">32K all-GPU</text>
+<text class="s" x="24" y="145">gsq-rco-7950m, 30,935 in</text>
+<path class="bar" d="M242 121h40.4a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-40.4z"/>
+<text x="294" y="136">41.1 s</text>
+<path class="bar" d="M562 121h166.7a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-166.7z"/>
+<text x="741" y="136">25.1</text>
+
+<text class="h" x="24" y="176">64K all-GPU</text>
+<text class="s" x="24" y="193">rco-7460m, 63,473 in</text>
+<path class="bar" d="M242 169h93.2a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-93.2z"/>
+<text x="347" y="184">90.0 s</text>
+<path class="bar" d="M562 169h146.3a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-146.3z"/>
+<text x="720" y="184">22.1</text>
+
+<text class="h" x="24" y="224">128K all-GPU</text>
+<text class="s" x="24" y="241">rco-7460m, 125,931 in</text>
+<path class="bar" d="M242 217h215.5a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-215.5z"/>
+<text x="470" y="232">203.2 s</text>
+<path class="bar" d="M562 217h115.0a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-115.0z"/>
+<text x="689" y="232">17.5</text>
+
+<text class="h" x="24" y="272">16K hybrid (32/53 GPU)</text>
+<text class="s" x="24" y="289">rco-10650m, 607 in</text>
+<path class="bar-alt" d="M242 265h2.2a1.0 1.0 0 0 1 1.0 1.0v18.0a1.0 1.0 0 0 1 -1.0 1.0h-2.2z"/>
+<text x="253" y="280">2.0 s</text>
+<path class="bar-alt" d="M562 265h42.9a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-42.9z"/>
+<text x="617" y="280">6.9</text>
+
+<text class="h" x="24" y="320">16K hybrid + CPU DFlash</text>
+<text class="s" x="24" y="337">q4-k-m (19/53, n=3), 607 in</text>
+<path class="bar-alt" d="M242 313h2.6a1.0 1.0 0 0 1 1.0 1.0v18.0a1.0 1.0 0 0 1 -1.0 1.0h-2.6z"/>
+<text x="253" y="328">2.4 s</text>
+<path class="bar-alt" d="M562 313h32.7a4.0 4.0 0 0 1 4.0 4.0v12.0a4.0 4.0 0 0 1 -4.0 4.0h-32.7z"/>
+<text x="607" y="328">5.4</text>
+
+<path class="axis" d="M241.5 64V346"/>
+<path class="axis" d="M561.5 64V346"/>
+<text class="s" x="24" y="368">All runs used uncached input and low reasoning effort on an RTX 3060 Ti (8 GiB VRAM). Blue bars fit all 53 layers on GPU.</text>
+<text class="s" x="24" y="385">At 20 GPU layers (--fit-target 200), q4-k-m with CPU DFlash-2 reached 6.05 tok/s with 36 MiB free VRAM.</text>
+</svg>
