@@ -141,7 +141,7 @@ def launch(
     microbatch_size: int = 256,
     threads: int = 6,
     dflash: bool = False,
-    dflash_draft_tokens: int = 15,
+    dflash_draft_tokens: int = 3,
     dflash_gpu_layers: str = 'all',
     load_mode: str = 'mmap',
     lazy_mode: str | None = None,

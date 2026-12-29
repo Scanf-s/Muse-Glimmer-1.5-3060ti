@@ -52,8 +52,8 @@ def main() -> None:
                        help='CPU threads for generation and prompt processing (default: 6)')
     serve.add_argument('--dflash', action='store_true',
                        help='Enable DFlash-2 speculative decoding')
-    serve.add_argument('--dflash-draft-tokens', type=int, default=15,
-                       help='Max speculative tokens drafted per step with --dflash (default: 15)')
+    serve.add_argument('--dflash-draft-tokens', type=int, default=3,
+                       help='Max speculative tokens drafted per step with --dflash (default: 3)')
     serve.add_argument('--dflash-gpu-layers', default='all',
                        help='GPU layers for the DFlash-2 draft model (default: all)')
     serve.add_argument('--load-mode', choices=LOAD_MODES, default='mmap',
